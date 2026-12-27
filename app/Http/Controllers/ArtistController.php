@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Artist;
+use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\Auth;
 
 class ArtistController extends Controller
@@ -26,11 +27,8 @@ class ArtistController extends Controller
      */
     public function create()
     {
-        if(Auth::user()==null){
-            return redirect()->route('login');
-        }
-        if(Auth::user()->role!='admin'){
-            return abort(403);
+        if(!Gate::allows('create-artist')){
+            abort(403);
         }
         return view('artist.create');
     }
@@ -40,6 +38,10 @@ class ArtistController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Gate::allows('update-artist')){
+            abort(403);
+        }
+
         $validated = $request->validate([
             'firstname' => 'required|max:60',
             'lastname' => 'required|max:60',
@@ -71,6 +73,10 @@ class ArtistController extends Controller
      */
     public function edit(string $id)
     {
+        if(!Gate::allows('update-artist')){
+            abort(403);
+        }
+
         $artist = Artist::find($id);
 
         return view('artist.edit', [
@@ -83,6 +89,10 @@ class ArtistController extends Controller
      */
     public function update(Request $request, string $id)
     {
+        if(!Gate::allows('update-artist')){
+            abort(403);
+        }
+
         $validated = $request->validate([
             'firstname' => 'required|max:60',
             'lastname' => 'required|max:60',
@@ -102,6 +112,10 @@ class ArtistController extends Controller
      */
     public function destroy(string $id)
     {
+        if(!Gate::allows('delete-artist')){
+            abort(403);
+        }
+
         $artist = Artist::find($id);
 
         if($artist){
