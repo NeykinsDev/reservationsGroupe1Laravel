@@ -17,6 +17,15 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    protected $fillable = [
+        'login',
+        'firstname',
+        'lastname',
+        'email',
+        'password',
+        'langue',
+    ];
+
     /**
      * Get the attributes that should be cast.
      *
