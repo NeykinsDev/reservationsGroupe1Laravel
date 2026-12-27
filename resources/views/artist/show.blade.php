@@ -14,6 +14,13 @@
     @section('content')
     <h1>{{ $artist->firstname }} {{ $artist->lastname }}</h1>
     <div><a href="{{ route('artist.edit', $artist->id) }}">Modifier</a></div>
+
+    <form action="{{ route('artist.delete', $artist->id) }}" method="POST" onsubmit="return confirm('Etes-vous sur de supprimer ?')">
+        @csrf
+        <input type="hidden" name="_method" value="DELETE">
+        <button>Supprimer</button>
+    </form>
+
     <nav><a href="{{  route('artist.index') }}">Retour a l'index</a></nav>
     @endsection
 </body>
