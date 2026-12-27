@@ -7,7 +7,7 @@
     <title>Document</title>
 </head>
 <body>
-    @extends('layouts.app')
+    @extends('layouts.main')
 
     @section('title', 'Liste des artistes')
 
