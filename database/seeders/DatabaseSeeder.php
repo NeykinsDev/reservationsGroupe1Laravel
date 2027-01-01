@@ -19,7 +19,16 @@ class DatabaseSeeder extends Seeder
             ArtistSeeder::class,
             UserSeeder::class,
             TypeSeeder::class,
+            PriceSeeder::class,
+            RoleSeeder::class,
+            LocalitySeeder::class,
+            ReservationSeeder::class,
+            LocationSeeder::class,
+            ShowSeeder::class,
+            ArtistTypeSeeder::class,
         ]);
+
+
 
         //Créer 1 admin
         //…

@@ -29,4 +29,9 @@ class Type extends Model
      * @var bool
      */
     public $timestamps = false;
+
+    public function artists()
+    {
+        return $this->belongsToMany(Artist::class);
+    }
 }

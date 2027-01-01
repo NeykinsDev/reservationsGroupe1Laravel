@@ -21,7 +21,9 @@ return new class extends Migration
             $table->unique('login', 'users_login_unique');
         });
 
-        DB::statement('ALTER TABLE users MODIFY COLUMN firstname VARCHAR(60)');
+       Schema::table('users', function (Blueprint $table) {
+            $table->string('firstname', 60)->change();
+        });
     }
 
     /**

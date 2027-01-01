@@ -15,7 +15,10 @@ class TypeSeeder extends Seeder
     public function run(): void
     {
         //Empty the table first
+        DB::statement('PRAGMA foreign_keys = OFF');
         Type::truncate();
+        DB::statement('PRAGMA foreign_keys = ON');
+        
         
         //Define data
        $types = [

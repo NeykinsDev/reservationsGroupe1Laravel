@@ -7,6 +7,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use App\Models\Artist;
 
+
 class ArtistSeeder extends Seeder
 {
     /**
@@ -14,7 +15,9 @@ class ArtistSeeder extends Seeder
      */
     public function run(): void
     {
+        DB::statement('PRAGMA foreign_keys = OFF');
         Artist::truncate();
+        DB::statement('PRAGMA foreign_keys = ON');
 
         $artists = [
             ['firstname'=>'Daniel', 'lastname'=>'Marcelin'],
