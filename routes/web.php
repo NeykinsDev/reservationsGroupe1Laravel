@@ -30,3 +30,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/artist/{id}', [ArtistController::class, 'update'])->where('id', '[0-9]+')->name('artist.update');
     Route::delete('/artist/{id}', [ArtistController::class, 'destroy'])->where('id', '[0-9]+')->name('artist.delete');
 });
+
+//============= routes for Type ==============
+
+Route::get('/type', [TypeController::class, 'index'])->name('type.index');
+Route::get('/type/{id}', [TypeController::class, 'show'])->where('id', '[0-9]+')->name('type.show');
