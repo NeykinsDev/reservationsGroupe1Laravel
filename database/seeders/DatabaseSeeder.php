@@ -26,6 +26,8 @@ class DatabaseSeeder extends Seeder
             LocationSeeder::class,
             ShowSeeder::class,
             ArtistTypeSeeder::class,
+            RepresentationSeeder::class,
+            ArtistTypeShowSeeder::class,
         ]);
 
 
